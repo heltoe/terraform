@@ -2,7 +2,7 @@ locals {
   web_hosts = [
     for idx, vm in libvirt_domain.web : {
       hostname = vm.name
-      ip       = vm.network_interface[0].addresses[0]
+      ip       = try(vm.network_interface[0].addresses[0], "")
     }
   ]
 }

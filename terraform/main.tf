@@ -32,7 +32,7 @@ resource "libvirt_cloudinit_disk" "cloudinit" {
   count = var.vm_count
   name  = "web-${count.index}-cloudinit.iso"
   pool  = "default"
-  user_data = templatefile("${path.module}/cloud_init.cfg", {
+  user_data = templatefile("${path.module}/templates/cloudinit.yaml", {
     hostname = "web-${count.index}"
     ssh_key  = file(var.ssh_public_key_path)
   })

@@ -29,16 +29,13 @@ resource "libvirt_volume" "vm_disk" {
 
 # Cloud-init ISO для каждой VM (настройка SSH, hostname)
 resource "libvirt_cloudinit_disk" "cloudinit" {
-  name      = "web-${count.index}-cloudinit.iso"
-  pool      = "default"
-  user_data = data.template_file.cloudinit.rendered
-  count     = var.vm_count
-
-  # Передаем уникальный hostname для каждой VM
-  vars = {
+  count = var.vm_count
+  name  = "web-${count.index}-cloudinit.iso"
+  pool  = "default"
+  user_data = templatefile("${path.module}/cloud_init.cfg", {
     hostname = "web-${count.index}"
     ssh_key  = file(var.ssh_public_key_path)
-  }
+  })
 }
 
 data "template_file" "cloudinit" {

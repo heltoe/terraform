@@ -1,0 +1,12 @@
+---
+- name: Run Nginx container
+  community.docker.docker_container:
+    name: nginx
+    image: nginx:alpine
+    state: started
+    restart_policy: always
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - /var/www/html:/usr/share/nginx/html:ro

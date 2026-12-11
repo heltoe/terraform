@@ -1,0 +1,14 @@
+---
+- name: Setup Web Servers
+  hosts: web
+  become: yes
+  gather_facts: yes
+
+  roles:
+    - docker
+    - nginx
+
+  tasks:
+    - name: Show final state
+      debug:
+        msg: "Server {{ inventory_hostname }} is ready with IP {{ ansible_default_ipv4.address }}"

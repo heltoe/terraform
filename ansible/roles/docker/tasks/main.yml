@@ -1,4 +1,8 @@
 ---
+- name: Wait for cloud-init to finish
+  command: cloud-init status --wait
+  changed_when: false
+
 - name: Install prerequisites
   apt:
     name:
@@ -41,3 +45,16 @@
     name: ubuntu
     groups: docker
     append: yes
+
+- name: Configure Docker registry mirrors
+  copy:
+    dest: /etc/docker/daemon.json
+    content: |
+      {
+        "registry-mirrors": [
+          "https://gcr.io",
+          "https://huecker.io",
+          "https://timeweb.cloud"
+        ]
+      }
+  notify: Restart Docker

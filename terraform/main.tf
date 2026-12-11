@@ -48,6 +48,11 @@ resource "libvirt_domain" "web" {
 
   cloudinit = libvirt_cloudinit_disk.cloudinit[count.index].id
 
+  graphics {
+    type        = "vnc"
+    listen_type = "address"
+  }
+
   network_interface {
     network_name   = "default"
     wait_for_lease = true  # ВАЖНО: ждем получения IP от DHCP

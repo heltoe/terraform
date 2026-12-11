@@ -58,3 +58,6 @@
         ]
       }
   notify: Restart Docker
+
+- name: Flush handlers
+  meta: flush_handlers

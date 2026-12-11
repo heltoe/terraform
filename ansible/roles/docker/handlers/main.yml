@@ -1,4 +1,4 @@
-- name: Restart Docker service
+- name: Restart Docker
   service:
     name: docker
     state: restarted

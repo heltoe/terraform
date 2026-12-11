@@ -10,7 +10,7 @@ locals {
 resource "local_file" "ansible_inventory" {
   content = templatefile("${path.module}/templates/inventory.ini.tpl", {
     web_hosts    = local.web_hosts
-    ssh_key_path = abspath(var.ssh_private_key_path)
+    ssh_key_path = pathexpand(var.ssh_private_key_path)
   })
   filename = "${path.module}/../ansible/inventory.ini"
 }

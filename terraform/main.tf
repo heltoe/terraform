@@ -2,7 +2,7 @@ terraform {
   required_providers {
     libvirt = {
       source  = "dmacvicar/libvirt"
-      version = "~> 0.7"
+      version = "0.7.6" # или "0.8.3", если 0.7.6 нет на зеркале
     }
   }
 }

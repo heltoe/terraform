@@ -38,10 +38,6 @@ resource "libvirt_cloudinit_disk" "cloudinit" {
   })
 }
 
-data "template_file" "cloudinit" {
-  template = file("${path.module}/templates/cloudinit.yaml")
-}
-
 # Сама виртуальная машина
 resource "libvirt_domain" "web" {
   name   = "web-${count.index}"

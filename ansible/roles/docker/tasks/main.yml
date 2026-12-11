@@ -52,8 +52,8 @@
     content: |
       {
         "registry-mirrors": [
-          "https://gcr.io",
-          "https://timeweb.cloud"
+          "https://mirror.gcr.io",
+          "https://dockerhub.timeweb.cloud"
         ]
       }
   notify: Restart Docker

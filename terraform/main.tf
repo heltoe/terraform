@@ -48,6 +48,10 @@ resource "libvirt_domain" "web" {
 
   cloudinit = libvirt_cloudinit_disk.cloudinit[count.index].id
 
+  timeouts {
+    create = "15m"
+  }
+
   graphics {
     type        = "vnc"
     listen_type = "address"

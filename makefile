@@ -10,7 +10,7 @@ plan:
 	cd $(TF_DIR) && terraform plan
 
 apply:
-	cd $(TF_DIR) && terraform apply -auto-approve
+	cd $(TF_DIR) && terraform apply -auto-approve -parallelism=1
 
 destroy:
 	cd $(TF_DIR) && terraform destroy -auto-approve

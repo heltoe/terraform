@@ -44,6 +44,7 @@ resource "libvirt_domain" "web" {
   memory = var.vm_memory
   vcpu   = var.vm_vcpu
   count  = var.vm_count
+  type   = "qemu"
 
   cloudinit = libvirt_cloudinit_disk.cloudinit[count.index].id
 

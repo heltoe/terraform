@@ -1,7 +1,7 @@
 variable "vm_count" {
   description = "Количество виртуальных машин"
   type        = number
-  default     = 2
+  default     = 5
 }
 
 variable "vm_memory" {

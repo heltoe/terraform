@@ -2,6 +2,13 @@
 hostname: ${hostname}
 fqdn: ${hostname}.local
 
+growpart:
+  mode: auto
+  devices: ['/']
+  ignore_growroot_disabled: false
+
+resize_rootfs: true
+
 users:
   - name: ubuntu
     sudo: ALL=(ALL) NOPASSWD:ALL
@@ -11,3 +18,11 @@ users:
 
 package_update: true
 package_upgrade: true
+
+runcmd:
+  # Расширяем LVM на весь диск
+  - |
+    pvresize /dev/sda1 || true
+    lvextend -l +100%FREE /dev/mapper/ubuntu--vg-ubuntu--lv || true
+    resize2fs /dev/mapper/ubuntu--vg-ubuntu--lv || true
+  - df -h

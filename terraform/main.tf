@@ -25,6 +25,7 @@ resource "libvirt_volume" "vm_disk" {
   base_volume_id = libvirt_volume.ubuntu_base.id
   pool           = "default"
   count          = var.vm_count
+  size           = 21474836480  # 20 GB в байтах
 }
 
 # Cloud-init ISO для каждой VM (настройка SSH, hostname)
@@ -44,7 +45,7 @@ resource "libvirt_domain" "web" {
   memory = var.vm_memory
   vcpu   = var.vm_vcpu
   count  = var.vm_count
-  type   = "qemu"
+  type   = "kvm"
 
   cloudinit = libvirt_cloudinit_disk.cloudinit[count.index].id
 

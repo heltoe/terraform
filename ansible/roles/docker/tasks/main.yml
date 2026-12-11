@@ -53,8 +53,7 @@
       {
         "registry-mirrors": [
           "https://gcr.io",
-          "https://huecker.io",
-          "https://timeweb.cloud"
+          "https://huecker.io"
         ]
       }
   notify: Restart Docker
